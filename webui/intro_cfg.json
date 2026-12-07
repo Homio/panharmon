@@ -1,0 +1,12 @@
+{
+ "intro": {
+  "enabled": false,
+  "title": "",
+  "duration": 4.0
+ },
+ "outro": {
+  "enabled": false,
+  "text": "",
+  "duration": 3.0
+ }
+}

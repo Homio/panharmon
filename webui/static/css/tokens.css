@@ -1,0 +1,58 @@
+/* ============================================================
+ * Panharmon · 设计令牌（深色主题，单一强调色琥珀金）
+ * 全站颜色 / 圆角 / 动效 / 字号 / 字体栈统一在此定义，请勿散落硬编码。
+ * ============================================================ */
+
+:root {
+  /* 背景灰阶（2–3 层） */
+  --bg-0: #0F1115;   /* 应用底 */
+  --bg-1: #161A21;   /* 面板 */
+  --bg-2: #1E242D;   /* 卡片 / 输入 */
+  --border: #2A313C;
+  --divider: #232933;
+
+  /* 文字 */
+  --text-1: #ECEEF2;
+  --text-2: #A4ADB8;
+  --text-3: #6B7482;
+
+  /* 强调色（琥珀金） */
+  --accent: #E8B84A;
+  --accent-hover: #F2CC6B;
+  --accent-ink: #1A1407;   /* 强调色底色上的文字 */
+
+  /* 状态色 */
+  --ok: #4CC38A;
+  --warn: #E8B84A;
+  --danger: #E5484D;
+  --info: #5BA8F5;
+
+  /* 圆角 */
+  --r-lg: 12px;
+  --r-md: 8px;
+  --r-sm: 6px;
+
+  /* 动效 */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-1: 150ms;
+  --dur-2: 250ms;
+
+  /* 字号阶梯 */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+
+  /* 字体栈 */
+  --font-sans: "PingFang SC", "Microsoft YaHei", Inter, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+
+  /* 布局尺寸 */
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --content-pad: 24px;
+}

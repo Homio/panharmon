@@ -1,0 +1,12 @@
+{
+ "enabled": true,
+ "mode": "pick",
+ "title": "",
+ "subtitle": "",
+ "platforms": [
+  "douyin",
+  "xhs",
+  "bilibili",
+  "sph"
+ ]
+}

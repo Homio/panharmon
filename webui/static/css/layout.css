@@ -1,0 +1,235 @@
+/* ============================================================
+ * 应用外壳布局：左导航 + 顶栏 + 内容区
+ * 最小宽 1280，设计基准 1440。
+ * ============================================================ */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100%;
+  transition: grid-template-columns var(--dur-2) var(--ease);
+}
+
+.app.is-collapsed {
+  grid-template-columns: var(--sidebar-w-collapsed) 1fr;
+}
+
+/* ---------- 侧边导航 ---------- */
+.sidebar {
+  background: var(--bg-1);
+  border-right: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 18px;
+}
+
+.sidebar__brand-text {
+  min-width: 0;
+}
+
+/* 折叠 / 展开按钮：品牌行最右侧 */
+.sidebar__toggle {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.sidebar__toggle:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+
+.sidebar__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sidebar__toggle svg {
+  transition: transform var(--dur-2) var(--ease);
+}
+
+/* 展开态箭头朝左（提示折叠），折叠态朝右（提示展开） */
+.app:not(.is-collapsed) .sidebar__toggle svg {
+  transform: rotate(180deg);
+}
+
+.sidebar__brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-weight: 700;
+  font-size: var(--fs-16);
+}
+
+.sidebar__brand-name {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sidebar__brand-sub {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  color: var(--text-2);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: var(--fs-14);
+  width: 100%;
+  text-align: left;
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.nav__item:hover {
+  background: var(--bg-2);
+  color: var(--text-1);
+}
+
+.nav__item.is-active {
+  background: var(--bg-2);
+  color: var(--accent);
+}
+
+.nav__item svg {
+  flex: none;
+}
+
+.nav__label {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 折叠态：只显示图标 */
+.app.is-collapsed .sidebar__brand-text,
+.app.is-collapsed .nav__label {
+  display: none;
+}
+
+.app.is-collapsed .sidebar__brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app.is-collapsed .sidebar__toggle {
+  margin-left: 0;
+}
+
+.app.is-collapsed .nav__item {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+/* ---------- 主区域 ---------- */
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: var(--topbar-h);
+  border-bottom: 1px solid var(--divider);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 var(--content-pad);
+  background: var(--bg-1);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar__title {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  flex: none;
+}
+
+/* 顶栏标题右侧的页面说明 */
+.topbar__desc {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+.topbar__group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.content {
+  padding: var(--content-pad);
+  min-width: 0;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- 列表工具条 ---------- */
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1279px) {
+  /* 低于设计基准时收窄间距，保证不横向溢出 */
+  :root {
+    --content-pad: 16px;
+  }
+}

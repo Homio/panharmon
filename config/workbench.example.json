@@ -1,0 +1,36 @@
+{
+  "_comment": "路径配置模板：复制本文件为 workbench.json 后按需修改。本项目是纯工作台：所有模型 / 素材 / 产物 / 缓存目录都由你在设置中手动指定到项目外，项目目录内不会生成任何数据。路径留空串（\"\"）或 null 表示未配置；未配置的对应功能不可用，不会回落项目内默认目录。以下划线开头的字段（如本 _comment）在加载时会被忽略。",
+  "paths": {
+    "_comment": "h3/vlm/cover/music/piper_voice：模型与语音包目录；footage_root：素材目录；output_root：产物根目录；input_root：ComfyUI 参考图/视频/音频与临时文件目录。cache_root/jobs_root 未单独配置时派生自 output_root（<output_root>/.cache、<output_root>/.jobs）。",
+    "h3_model_dir": null,
+    "vlm_model_dir": null,
+    "image_model_dir": null,
+    "music_model_dir": null,
+    "llm_model_dir": null,
+    "piper_voice": null,
+    "footage_root": null,
+    "output_root": null,
+    "cache_root": null,
+    "jobs_root": null,
+    "input_root": null
+  },
+  "comfyui": {
+    "_comment": "本地 ComfyUI 常驻实例连接信息。",
+    "host": "127.0.0.1",
+    "port": 8188
+  },
+  "gpu": {
+    "_comment": "CUDA 可见设备号，等价于环境变量 CUDA_VISIBLE_DEVICES。",
+    "cuda_visible_devices": "0"
+  },
+  "image": {
+    "diffusion_model": null
+  },
+  "llm": {
+    "_comment": "语言模型（提示词优化与故事成片全链路编排）。source 决定启用哪一种：local = paths.llm_model_dir 指向的本地 transformers 模型目录；remote = 下方 OpenAI 兼容 /chat/completions 在线接口（base_url 形如 https://api.deepseek.com/v1；api_key 为空表示不带鉴权，本地 Ollama / vLLM 亦可）。推荐在设置页「能力槽位」填写，密钥只保存在本文件。",
+    "source": "remote",
+    "base_url": "",
+    "api_key": "",
+    "model": ""
+  }
+}

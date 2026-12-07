@@ -1,0 +1,48 @@
+# ===== Python 环境（./setup.sh 一键重建，约 7 GB，不入库）=====
+python-venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 说明：项目为纯工作台，模型 / 素材 / 产物 / 缓存目录均由前端在设置中手动指定到项目外，
+# 项目内不再保留任何数据目录占位条目（保留会掩盖误写入）。
+
+# ===== 运行日志（保留空目录，start.sh 要往里写）=====
+logs/*
+!logs/.gitkeep
+*.log
+
+# ===== 本机路径 / 密钥配置（不入库；模板见 config/workbench.example.json、webui/cloud_director.example.json）=====
+webui/cloud_director.json
+config/workbench.json
+config/extra_model_paths.yaml
+.env
+.env.*
+!.env.example
+
+# ===== ComfyUI 引擎运行数据（代码入库；模型 / 输入 / 输出 / 用户数据不入库）=====
+# ComfyUI 自带 .gitignore 已覆盖下列目录，这里再显式声明一层，防止上游规则变动导致误传。
+ComfyUI/input/
+ComfyUI/output/
+ComfyUI/temp/
+ComfyUI/models/
+ComfyUI/user/
+ComfyUI/extra_model_paths.yaml
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.rej
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
